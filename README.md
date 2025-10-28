@@ -1,71 +1,67 @@
-# tagger README
+# Tagger — VS Code Line Tagging Extension
 
-This is the README for your extension "tagger". After writing up a brief description, we recommend including the following sections.
+Tagger helps you pin short, persistent tags to lines in your workspace files, with colored priorities and quick navigation.
 
 ## Features
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+- Add a tag to the current line with a title and a priority (green/blue/yellow/red).
+- Visual, whole-line decorations for priorities so tagged lines stand out.
+- Quick list of all tags and jump-to-tag navigation.
+- Tags are stored in VS Code `globalState` so they persist between sessions.
 
-For example if there is an image subfolder under your extension project workspace:
+## Commands & Keybindings
 
-\!\[feature X\]\(images/feature-x.png\)
+- `Tagger: Set Tag on Current Line` — command id: `tagger.setTag`
+   - Default keybinding: `Ctrl+Shift+,` (Windows)
+- `Tagger: Show All Tags` — command id: `tagger.showTags`
+   - Default keybinding: `Ctrl+Shift+.` (Windows)
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+These commands are contributed in `package.json` and trigger input/quick-pick flows to create or navigate tags.
 
-## Requirements
+## How it works (short)
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+- A tag stores: title, file path, line number, the line text, and a priority (emoji-enhanced).
+- Decorations are applied per-priority to the whole line using VS Code decoration types.
+- When a file is opened or changed, the extension reapplies decorations for any tags in that file.
 
-## Extension Settings
+## Running the extention
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+For local install during development:
 
-For example:
+1. Build the extension: `npm install` then `npm run compile`.
+2. Press `F5` in VS Code to launch an Extension Development Host with the extension loaded.
 
-This extension contributes the following settings:
+## Development (for contributors)
 
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
+This project already includes convenient npm scripts in `package.json`:
 
-## Known Issues
+- `npm run compile` — compile TypeScript (tsc -p ./)
+- `npm run watch` — continuous compile
+- `npm test` — runs the extension tests (pretest compiles and lints)
+- `npm run lint` — run ESLint on `src`
 
-Calling out known issues can help limit users opening duplicate issues against your extension.
+Typical setup:
 
-## Release Notes
+```powershell
+npm install
+npm run compile
+code .
+# Press F5 to run in the Extension Development Host
+```
 
-Users appreciate release notes as you update your extension.
+## Tests
 
-### 1.0.0
+Tests (if present) use the VS Code test helper referenced in devDependencies. Run:
 
-Initial release of ...
+```powershell
+npm test
+```
 
-### 1.0.1
+## Contributing
 
-Fixed issue #.
+Contributions are welcome. A simple workflow:
 
-### 1.1.0
-
-Added features X, Y, and Z.
-
----
-
-## Following extension guidelines
-
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+1. Fork the repo and create a feature branch.
+2. Add or update tests for new behavior where applicable.
+3. Run `npm run lint` and `npm test` locally.
+4. Open a pull request describing the change.
